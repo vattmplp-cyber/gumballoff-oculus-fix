@@ -22,15 +22,24 @@ The `GameRenderer` field is **not private** in the 1.16.5 mappings; it is public
 
 ## Build
 
-Requires JDK 8 and Gradle 6.8.3. The project targets Java 8 bytecode and uses Mojang Official mappings:
+Requires JDK 8. The main project uses Gradle 6.8.3, ForgeGradle 4.1, and Mojang Official mappings:
 
 ```bash
 gradle --no-daemon clean build
 ```
 
+**Fresh Gradle cache note:** ForgeGradle 4 on Minecraft 1.16.5 has a known mapping-generation issue where it can fail creating an intermediate `.tsrg` file. The CI workflow works around this by first running the tiny `forge-1.16.5-priming` project with ForgeGradle 3 on Gradle 5.6.4; both runs share the same Gradle cache. For a first local build, run this once before the command above:
+
+```bash
+cd forge-1.16.5-priming
+gradle --no-daemon dependencies --configuration compileClasspath
+cd ..
+gradle --no-daemon clean build
+```
+
 The reobfuscated mod JAR is produced at `build/libs/gumballoff-oculus-fix-1.0.0.jar`.
 
-GitHub Actions builds the project on pushes, pull requests, and manual dispatch, then uploads the JAR as the `gumballoff-oculus-fix` workflow artifact.
+GitHub Actions performs the mapping-cache priming, builds the mod, then uploads the JAR as the `gumballoff-oculus-fix` workflow artifact.
 
 ## Install
 
