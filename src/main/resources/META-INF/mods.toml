@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="MIT"
+displayTest="IGNORE_SERVER_VERSION"
+
+[[mods]]
+modId="gumballoffoculusfix"
+version="${file.jarVersion}"
+displayName="GumballOff Oculus Fix"
+authors="vattmplp-cyber"
+description='''
+A tiny client-side compatibility shim that synchronizes Minecraft's
+ItemInHandRenderer reference with GameRenderer after GumballOff replaces it.
+Designed for Minecraft 1.16.5 / Forge 36.2.42 and Oculus 1.4.8.
+'''
+
+[[dependencies.gumballoffoculusfix]]
+modId="forge"
+mandatory=true
+versionRange="[36.2.42,36.3)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.gumballoffoculusfix]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.16.5,1.17)"
+ordering="NONE"
+side="BOTH"
