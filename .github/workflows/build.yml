@@ -42,6 +42,38 @@ jobs:
       - name: Build and reobfuscate mod
         run: gradle --no-daemon clean build
 
+      - name: Verify packaged resources and Forge metadata
+        run: |
+          python3 - <<'PY'
+          import glob
+          import json
+          import zipfile
+
+          jars = glob.glob("build/libs/gumballoff-oculus-fix-*.jar")
+          assert len(jars) == 1, "Expected exactly one distributable mod JAR"
+
+          with zipfile.ZipFile(jars[0]) as jar:
+              names = set(jar.namelist())
+              assert "pack.mcmeta" in names, "pack.mcmeta must be at the JAR root"
+              pack = json.loads(jar.read("pack.mcmeta").decode("utf-8"))
+              assert pack["pack"]["pack_format"] == 6, "Minecraft 1.16.5 requires pack_format 6"
+              assert "META-INF/mods.toml" in names, "META-INF/mods.toml is missing"
+
+              mods_toml = jar.read("META-INF/mods.toml").decode("utf-8")
+              expected = (
+                  'modLoader="javafml"',
+                  'loaderVersion="[36,)"',
+                  'modId="forge"',
+                  'versionRange="[36.2.42,36.3)"',
+                  'modId="minecraft"',
+                  'versionRange="[1.16.5,1.17)"',
+              )
+              for entry in expected:
+                  assert entry in mods_toml, "Unexpected Forge metadata; missing: " + entry
+
+          print("Verified JAR root pack.mcmeta (pack_format=6) and Forge 36.2.42 metadata.")
+          PY
+
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
