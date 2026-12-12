@@ -2,7 +2,7 @@ package com.vattmplp.gumballoffoculusfix.client;
 
 import com.vattmplp.gumballoffoculusfix.GumballoffOculusFix;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.FirstPersonRenderer;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -35,7 +35,7 @@ public final class ClientSyncHandler {
             return;
         }
 
-        ItemInHandRenderer activeRenderer = minecraft.gameRenderer.itemInHandRenderer;
+        FirstPersonRenderer activeRenderer = minecraft.gameRenderer.itemInHandRenderer;
         if (activeRenderer == null || minecraft.getItemInHandRenderer() == activeRenderer) {
             return;
         }
