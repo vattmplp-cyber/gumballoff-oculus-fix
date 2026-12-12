@@ -41,6 +41,10 @@ The reobfuscated mod JAR is produced at `build/libs/gumballoff-oculus-fix-1.0.0.
 
 GitHub Actions performs the mapping-cache priming, builds the mod, then uploads the JAR as the `gumballoff-oculus-fix` workflow artifact.
 
+## Resource-pack metadata
+
+The JAR includes a root-level `pack.mcmeta` with `pack_format: 6`, as required by Minecraft 1.16.5. The CI workflow inspects the final JAR to verify this file, its JSON format, and the Forge/Minecraft dependency ranges in `META-INF/mods.toml`.
+
 ## Install
 
 Place the built JAR in the client's `mods` directory alongside Forge 36.2.42, GumballOff, and Oculus 1.4.8.
